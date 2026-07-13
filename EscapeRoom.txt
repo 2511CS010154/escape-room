@@ -1,0 +1,131 @@
+import java.util.Scanner;
+
+class EscapeRoom {
+    Scanner sc = new Scanner(System.in);
+    int lives = 3;
+
+    void startGame() {
+        System.out.println("===== ESCAPE ROOM GAME =====");
+        System.out.println("You have " + lives + " lives.");
+        System.out.println("Solve all 4 rooms to escape!\n");
+
+        if (!room1()) return;
+        if (!room2()) return;
+        if (!room3()) return;
+        if (!room4()) return;
+
+        System.out.println("\n********************************");
+        System.out.println(" Exit Door Opens!");
+        System.out.println(" YOU ESCAPED!");
+        System.out.println("********************************");
+    }
+
+    boolean checkLife() {
+        if (lives == 0) {
+            System.out.println("\nGame Over! No lives left.");
+            return false;
+        }
+        return true;
+    }
+
+    // Room 1
+    boolean room1() {
+        System.out.println("\nRoom 1 - Guess Number");
+        System.out.print("Guess a number between 1 and 5: ");
+
+        try {
+            int num = sc.nextInt();
+
+            if (num == 3) {
+                System.out.println("Correct! Room 2 Unlocked.");
+                return true;
+            } else {
+                lives--;
+                System.out.println("Wrong! Lives Left: " + lives);
+                return checkLife();
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid Input!");
+            sc.nextLine();
+            return room1();
+        }
+    }
+
+    // Room 2
+    boolean room2() {
+        System.out.println("\nRoom 2 - Array Puzzle");
+        int arr[] = {10, 20, 30, 40};
+        System.out.print("What is arr[2]? ");
+
+        try {
+            int ans = sc.nextInt();
+
+            if (ans == 30) {
+                System.out.println("Correct! Room 3 Unlocked.");
+                return true;
+            } else {
+                lives--;
+                System.out.println("Wrong! Lives Left: " + lives);
+                return checkLife();
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid Input!");
+            sc.nextLine();
+            return room2();
+        }
+    }
+
+    // Room 3
+    boolean room3() {
+        System.out.println("\nRoom 3 - String Puzzle");
+        System.out.print("Java String method to find length? ");
+
+        sc.nextLine();
+        String ans = sc.nextLine();
+
+        if (ans.equalsIgnoreCase("length")) {
+            System.out.println("Correct! Room 4 Unlocked.");
+            return true;
+        } else {
+            lives--;
+            System.out.println("Wrong! Lives Left: " + lives);
+            return checkLife();
+        }
+    }
+
+    // Room 4
+    boolean room4() {
+        System.out.println("\nRoom 4 - Java MCQ");
+        System.out.println("Which keyword is used to inherit a class?");
+        System.out.println("1. implements");
+        System.out.println("2. extends");
+        System.out.println("3. super");
+        System.out.println("4. this");
+
+        System.out.print("Enter choice: ");
+
+        try {
+            int choice = sc.nextInt();
+
+            if (choice == 2) {
+                System.out.println("Correct!");
+                return true;
+            } else {
+                lives--;
+                System.out.println("Wrong! Lives Left: " + lives);
+                return checkLife();
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid Input!");
+            sc.nextLine();
+            return room4();
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        EscapeRoom game = new EscapeRoom();
+        game.startGame();
+    }
+}
